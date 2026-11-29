@@ -1,438 +1,842 @@
+/* oi */
+
 /*=============== GOOGLE FONTS - Insert link for typography ===============*/
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap");
 
 /*=============== VARIABLES CSS ===============*/
+/* :root guarda as variáveis globais (custom properties) reutilizadas em todo o CSS.
+   Trocar um valor aqui reflete em todos os lugares que usam var(--nome). */
 :root {
-  --header-height: 4rem;
+  --header-height: 4rem; /* Altura padrão do header */
 
   /*========== Colors ==========*/
   /*Color mode HSL(hue, saturation, lightness)*/
-  --first-color: hsl(75, 80%, 11%);
-  --first-color-alt: hsl(75, 80%, 8%);
-  --first-color-light: hsl(75, 20%, 40%);
-  --first-color-lighten: hsl(75, 40%, 94%);
-  --title-color: hsl(75, 8%, 6%);
-  --text-color: hsl(75, 2%, 45%);
-  --text-color-light: hsl(75, 4%, 72%);
-  --white-color: hsl(0, 0%, 100%);
-  --star-color: hsl(41, 96%, 54%);
-  --body-color: hsl(0, 0%, 100%);
-  --container-color: hsl(75, 6%, 97%);
+  --first-color: hsl(75, 80%, 11%); /* Cor principal da marca */
+  --first-color-alt: hsl(
+    75,
+    80%,
+    8%
+  ); /* Variação mais escura (usada no hover) */
+  --first-color-light: hsl(75, 20%, 40%); /* Variação clara da cor principal */
+  --first-color-lighten: hsl(
+    75,
+    40%,
+    94%
+  ); /* Variação bem clara (fundos suaves) */
+  --title-color: hsl(75, 8%, 6%); /* Cor dos títulos */
+  --text-color: hsl(75, 2%, 45%); /* Cor dos textos em geral */
+  --text-color-light: hsl(75, 4%, 72%); /* Texto de menor destaque */
+  --white-color: hsl(0, 0%, 100%); /* Branco puro */
+  --star-color: hsl(41, 96%, 54%); /* Cor das estrelas de avaliação */
+  --body-color: hsl(0, 0%, 100%); /* Fundo do body */
+  --container-color: hsl(75, 6%, 97%); /* Fundo de containers/cards */
 
   /*========== Font and typography ==========*/
   /*.5rem = 8px | 1rem = 16px ...*/
-  --body-font: "Instrument Sans", sans-serif;
-  --biggest-font-size: 3.5rem;
-  --bigger-font-size: 2rem;
-  --big-font-size: 1.5rem;
-  --h1-font-size: 1.5rem;
-  --h2-font-size: 1.25rem;
-  --h3-font-size: 1rem;
-  --normal-font-size: 0.938rem;
-  --small-font-size: 0.813rem;
-  --smaller-font-size: 0.75rem;
+  --body-font: "Instrument Sans", sans-serif; /* Fonte principal */
+  --biggest-font-size: 3.5rem; /* Título gigante (hero) */
+  --bigger-font-size: 2rem; /* Título muito grande */
+  --big-font-size: 1.5rem; /* Título grande */
+  --h1-font-size: 1.5rem; /* Tamanho h1 */
+  --h2-font-size: 1.25rem; /* Tamanho h2 */
+  --h3-font-size: 1rem; /* Tamanho h3 */
+  --normal-font-size: 0.938rem; /* Texto padrão */
+  --small-font-size: 0.813rem; /* Texto pequeno */
+  --smaller-font-size: 0.75rem; /* Texto muito pequeno */
 
   /*========== Font weight ==========*/
-  --font-regular: 400;
-  --font-medium: 500;
+  --font-regular: 400; /* Peso normal */
+  --font-medium: 500; /* Peso médio (destaques) */
 
   /*========== z index ==========*/
-  --z-tooltip: 10;
-  --z-fixed: 100;
+  --z-tooltip: 10; /* Camada de tooltips */
+  --z-fixed: 100; /* Camada de elementos fixos (header/menu) */
 }
 
 /*========== Responsive typography ==========*/
+/* A partir de 1150px, aumenta as variáveis de tipografia para telas maiores */
 @media (width >= 1150px) {
   :root {
-    --biggest-font-size: 6rem;
-    --bigger-font-size: 4rem;
-    --big-font-size: 3rem;
-    --h1-font-size: 3rem;
-    --h2-font-size: 1.5rem;
-    --h3-font-size: 1.25rem;
-    --normal-font-size: 1rem;
-    --small-font-size: 0.875rem;
-    --smaller-font-size: 0.813rem;
+    --biggest-font-size: 6rem; /* Aumenta título hero */
+    --bigger-font-size: 4rem; /* Aumenta título muito grande */
+    --big-font-size: 3rem; /* Aumenta título grande */
+    --h1-font-size: 3rem; /* Aumenta h1 */
+    --h2-font-size: 1.5rem; /* Aumenta h2 */
+    --h3-font-size: 1.25rem; /* Aumenta h3 */
+    --normal-font-size: 1rem; /* Aumenta texto padrão */
+    --small-font-size: 0.875rem; /* Aumenta texto pequeno */
+    --smaller-font-size: 0.813rem; /* Aumenta texto muito pequeno */
   }
 }
 
 /*=============== BASE ===============*/
+/* Reset global: box-sizing inclui padding/borda no tamanho, e zera margens/paddings */
 * {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  box-sizing: border-box; /* Largura/altura contam padding e borda */
+  padding: 0; /* Remove padding padrão */
+  margin: 0; /* Remove margem padrão */
 }
 
+/* Rolagem suave ao clicar em âncoras internas */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth; /* Anima o scroll da página */
 }
 
+/* Aplica a fonte e o tamanho base em body, inputs e botões */
 body,
 input,
 button {
-  font-family: var(--body-font);
-  font-size: var(--normal-font-size);
+  font-family: var(--body-font); /* Fonte principal */
+  font-size: var(--normal-font-size); /* Tamanho padrão de texto */
 }
 
+/* Cores globais do body */
 body {
-  background-color: var(--body-color);
-  color: var(--text-color);
+  background-color: var(--body-color); /* Fundo branco */
+  color: var(--text-color); /* Cor do texto */
 }
 
+/* Remove aparência nativa de inputs e botões */
 input,
 button {
-  background: none;
-  border: none;
-  outline: none;
+  background: none; /* Sem fundo */
+  border: none; /* Sem borda */
+  outline: none; /* Sem contorno de foco */
 }
 
-h1, h2, h3, h4 {
-  color: var(--title-color);
-  font-weight: var(--font-medium);
+/* Estilo padrão de todos os títulos */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--title-color); /* Cor dos títulos */
+  font-weight: var(--font-medium); /* Peso médio */
 }
 
+/* Remove os marcadores das listas */
 ul {
-  list-style: none;
+  list-style: none; /* Sem bullets */
 }
 
+/* Remove o sublinhado dos links */
 a {
-  text-decoration: none;
+  text-decoration: none; /* Sem sublinhado */
 }
 
+/* Comportamento padrão das imagens */
 img {
-  display: block;
-  max-width: 100%;
-  height: auto;
+  display: block; /* Remove espaço extra abaixo da imagem */
+  max-width: 100%; /* Nunca ultrapassa o container */
+  height: auto; /* Mantém a proporção */
 }
 
 /*=============== REUSABLE CSS CLASSES ===============*/
+/* Container central: limita a largura máxima do conteúdo e cria margens laterais */
 .container {
-  max-width: 1120px;
-  margin-inline: 1rem;
+  max-width: 1120px; /* Largura máxima do conteúdo */
+  margin-inline: 1rem; /* Margem esquerda/direita (lógica) */
 }
 
+/* Classe utilitária de grid com espaçamento padrão entre itens */
 .grid {
-  display: grid;
-  gap: 1.5rem;
+  display: grid; /* Ativa layout grid */
+  gap: 1.5rem; /* Espaço entre linhas e colunas */
 }
 
+/* Espaçamento vertical padrão das seções */
 .section {
-  padding-block: 5rem 1rem;
+  padding-block: 5rem 1rem; /* Espaço topo/base das seções */
 }
 
+/* Título padrão de seção */
 .section__title {
-  font-size: var(--big-font-size);
-  margin-bottom: 1.5rem;
+  font-size: var(--big-font-size); /* Tamanho grande */
+  margin-bottom: 1.5rem; /* Espaço abaixo */
 }
 
+/* Subtítulo/eyebrow acima do título da seção */
 .section__subtitle {
-  display: block;
-  font-size: var(--normal-font-size);
-  font-weight: var(--font-medium);
-  text-transform: uppercase;
-  color: var(--first-color);
-  margin-bottom: 0.75rem;
+  display: block; /* Ocupa linha própria */
+  font-size: var(--normal-font-size); /* Texto padrão */
+  font-weight: var(--font-medium); /* Peso médio */
+  text-transform: uppercase; /* Texto em maiúsculas */
+  color: var(--first-color); /* Cor de destaque */
+  margin-bottom: 0.75rem; /* Espaço abaixo */
 }
 
+/* Wrapper principal: esconde conteúdo que vaza horizontalmente */
 .main {
-  overflow: hidden;
+  overflow: hidden; /* Evita scroll horizontal indesejado */
 }
 
 /*=============== BUTTON ===============*/
+/* Botão padrão (pílula) com ícone */
 .button {
-  display: inline-flex;
-  align-items: center;
-  column-gap: 0.5rem;
-  background-color: var(--first-color);
-  color: var(--white-color);
-  font-weight: var(--font-medium);
-  padding: 1rem 1.5rem;
-  border-radius: 4rem;
-  transition: background-color 0.4s;
+  display: inline-flex; /* Alinha conteúdo em linha */
+  align-items: center; /* Centraliza verticalmente */
+  column-gap: 0.5rem; /* Espaço entre texto e ícone */
+  background-color: var(--first-color); /* Fundo principal */
+  color: var(--white-color); /* Texto branco */
+  font-weight: var(--font-medium); /* Peso médio */
+  padding: 1rem 1.5rem; /* Espaçamento interno */
+  border-radius: 4rem; /* Cantos totalmente arredondados */
+  transition: background-color 0.4s; /* Anima troca de fundo */
 }
 
+/* Ícone dentro do botão */
 .button i {
-  font-size: 1.5rem;
-  font-weight: initial;
-  transition: transform 0.4s;
+  font-size: 1.5rem; /* Tamanho do ícone */
+  font-weight: initial; /* Ignora o peso herdado */
+  transition: transform 0.4s; /* Anima o deslocamento do ícone */
 }
 
+/* Hover do botão: escurece o fundo */
 .button:hover {
-  background-color: var(--first-color-alt);
+  background-color: var(--first-color-alt); /* Fundo alternativo */
 }
 
+/* Hover do botão: desliza o ícone para a direita */
 .button:hover i {
-  transform: translateX(0.5rem);
+  transform: translateX(0.5rem); /* Move o ícone 0.5rem */
 }
 
 /*=============== HEADER & NAV ===============*/
+/* Header fixo no topo da tela.
+   position: fixed = tira o elemento do fluxo normal e o prende na viewport,
+   ou seja, ele NÃO rola junto com a página e continua visível ao rolar. */
 .header {
-  position: fixed;
-  width: 100%;
-  top: 0;
-  left: 0;
-  background-color: #000;
-  z-index: var(--z-fixed);
-  transition: background-color 0.4s, box-shadow 0.4s;
+  position: fixed; /* Fixa o header na tela, independente do scroll */
+  width: 100%; /* Ocupa toda a largura (fixed não herda largura automática) */
+  top: 0; /* Cola no topo da viewport */
+  left: 0; /* Cola na esquerda, garantindo alinhamento total */
+  background-color: transparent; /* Fundo preto para não sobrepor o conteúdo de forma transparente */
+  z-index: var(--z-fixed); /* Fica acima do conteúdo da página (empilhamento) */
+  transition:
+    background-color 0.4s,
+    box-shadow 0.4s; /* Anima mudanças de cor/sombra no scroll */
 }
 
+/* Barra de navegação interna: posiciona os itens lado a lado */
 .nav {
+  position: relative; /* Referência para filhos posicionados */
+  height: var(--header-height); /* Altura da barra */
+  display: flex; /* Layout flexível */
+  justify-content: space-between; /* Logo à esquerda, menu à direita */
+  align-items: center; /* Centraliza verticalmente */
+}
+
+/* Logotipo da navegação */
+.nav__logo {
+  color: var(--white-color); /* Texto branco */
+  font-size: var(--h3-font-size); /* Tamanho de destaque */
+  font-weight: var(--font-medium); /* Peso médio */
+  transition: color 0.4s; /* Anima troca de cor */
+}
+
+/* Botão hambúrguer (abre o menu no mobile) */
+.nav__toggle {
+  color: var(--white-color); /* Ícone branco */
+  font-size: 1.5rem; /* Tamanho do ícone */
+  cursor: pointer; /* Cursor de clique */
+  transition: color 0.4s; /* Anima troca de cor */
+}
+
+/* Navigation for mobile devices <> */
+/* No mobile, o menu vira um painel lateral fora da tela (escondido à direita) */
+@media (width <= 1150px) {
+  .nav__menu {
+    position: fixed; /* Prende o painel à viewport */
+    top: 0; /* Alinhado ao topo */
+    right: -100%; /* Fora da tela à direita (escondido) */
+    background-color: var(--body-color); /* Fundo do painel */
+    box-shadow: -2px 0 16px hsla(0, 0%, 0%, 0.1); /* Sombra à esquerda */
+    width: 80%; /* Largura do painel */
+    height: 100%; /* Altura total da tela */
+    padding: 7rem 1.5rem 1.5rem; /* Espaçamento interno */
+    z-index: var(--z-fixed); /* Fica acima do conteúdo */
+    transition: right 0.4s; /* Anima a entrada/saída */
+  }
+}
+
+/* Logo exibido dentro do menu mobile */
+.nav__menu-logo {
+  position: absolute; /* Posicionado em relação ao menu */
+  top: 1.25rem; /* Distância do topo */
+  left: 1.5rem; /* Distância da esquerda */
+  color: var(--title-color); /* Cor do título */
+  font-size: var(--h3-font-size); /* Tamanho de destaque */
+  font-weight: var(--font-medium); /* Peso médio */
+}
+
+/* Lista de links do menu */
+.nav__list {
+  display: flex; /* Layout flexível */
+  flex-direction: column; /* Itens empilhados (mobile) */
+  row-gap: 1.5rem; /* Espaço entre links */
+  padding-bottom: 2rem; /* Espaço abaixo da lista */
+  border-bottom: 1px solid hsla(75, 4%, 72%, 0.4); /* Linha divisória */
+  margin-bottom: 2rem; /* Espaço abaixo da borda */
+}
+
+/* Link individual do menu */
+.nav__link {
+  color: var(--text-color); /* Cor do texto */
+  font-size: var(--h1-font-size); /* Tamanho grande (mobile) */
+  font-weight: var(--font-medium); /* Peso médio */
+  transition: color 0.4s; /* Anima troca de cor */
+}
+
+/* Hover do link: muda para a cor de destaque */
+.nav__link:hover {
+  color: var(--first-color); /* Cor principal */
+}
+
+/* Botão dentro do menu: ocupa a largura toda e centraliza o conteúdo */
+.nav__button {
+  width: 100%; /* Largura total */
+  justify-content: center; /* Centraliza o conteúdo */
+}
+
+/* Bloco de redes sociais fixado no rodapé do menu mobile */
+.nav__social {
+  position: absolute; /* Posicionado em relação ao menu */
+  left: 1.5rem; /* Distância da esquerda */
+  bottom: 1.5rem; /* Distância da base */
+}
+
+/* Título "siga-nos" das redes sociais */
+.nav__social-title {
+  display: block; /* Ocupa linha própria */
+  font-size: var(--smaller-font-size); /* Texto pequeno */
+  text-transform: uppercase; /* Maiúsculas */
+  margin-bottom: 1rem; /* Espaço abaixo */
+}
+
+/* Container dos ícones sociais em linha */
+.nav__social-links {
+  display: flex; /* Layout flexível */
+  column-gap: 0.5rem; /* Espaço entre ícones */
+}
+
+/* Ícone social individual (círculo) */
+.nav__social-link {
+  width: 40px; /* Largura fixa */
+  height: 40px; /* Altura fixa */
+  background-color: var(--container-color); /* Fundo suave */
+  color: var(--title-color); /* Cor do ícone */
+  font-size: 1.5rem; /* Tamanho do ícone */
+  border-radius: 50%; /* Formato circular */
+  display: grid; /* Centraliza o ícone */
+  place-items: center; /* Centraliza horizontal e verticalmente */
+  transition:
+    background-color 0.4s,
+    color 0.4s; /* Anima cores */
+}
+
+/* Hover do ícone social: inverte as cores */
+.nav__social-link:hover {
+  background-color: var(--first-color); /* Fundo principal */
+  color: var(--white-color); /* Ícone branco */
+}
+
+/* Botão de fechar o menu mobile */
+.nav__close {
+  position: absolute; /* Posicionado em relação ao menu */
+  top: 1rem; /* Distância do topo */
+  right: 1rem; /* Distância da direita */
+  color: var(--title-color); /* Cor do ícone */
+  font-size: 1.5rem; /* Tamanho do ícone */
+  cursor: pointer; /* Cursor de clique */
+}
+
+/* Show menu */
+/* Classe adicionada via JS para deslizar o menu para dentro da tela */
+.show-menu {
+  right: 0; /* Traz o painel para a posição visível */
+}
+
+/* Change header styles */
+/* Classe adicionada via JS ao rolar a página: header ganha fundo claro e sombra */
+.scroll-header {
+  background-color: var(--body-color); /* Fundo branco */
+  box-shadow: 0 2px 16px hsla(0, 0%, 0%, 0.1); /* Sombra inferior */
+}
+
+/* Ao rolar, logo e botão passam a usar a cor escura para contrastar com o fundo claro */
+.scroll-header :is(.nav__logo, .nav__toggle) {
+  color: var(--title-color); /* Cor do título */
+}
+
+/* Active link */
+/* Destaca o link da seção atualmente visível */
+.active-link {
+  color: var(--first-color); /* Cor principal */
+}
+
+/*=============== HOME SECTION ===============*/
+
+.home {
   position: relative;
-  height: var(--header-height);
+  padding-block: 0;
+  overflow: hidden;
+}
+
+.home__bg,
+.home__new,
+.home__shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home__bg,
+.home__new {
+  object-fit: cover;
+  object-position: center;
+}
+
+.home__new {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.home__shadow {
+  background: linear-gradient(
+    180deg,
+    hsla(0, 0%, 0%, 0.4) 0%,
+    hsla(0, 0%, 0%, 0) 45%,
+    hsla(0, 0%, 0%, 0) 70%,
+    hsla(0, 0%, 0%, 0.4) 100%
+  );
+}
+
+.home__container{
+  position: relative;
+  padding-block: 10rem 3rem;
+  align-content: space-between;
+  row-gap: 10rem;
+}
+
+.home__title{
+  color: var(--white-color);
+  font-size: var(--biggest-font-size);
+  line-height: 120%;
+  margin-bottom: 3rem;
+}
+
+.home__button{
+  background-color: var(--white-color);
+  color: var(--title-color);
+  justify-self: start;
+}
+
+.home__button:hover{
+  background-color: var(--container-color);
+}
+
+
+.home__info{
+  display: grid;
+  row-gap: 2rem;
+}
+
+.home__reviews{
+  display: flex;
+  align-items: center;
+  column-gap: 1.5rem;
+}
+
+.home__profiles{
+  display: flex;
+}
+
+.home__profile{
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--white-color);
+  border-radius: 50%;
+  object-fit: cover;
+  
+}
+
+.home__profile:not(:first-child){
+  margin-left: -0.75rem;
+}
+
+.home__booked{
+  color: var(--white-color);
+  font-size: var(--small-font-size);
+}
+
+.home__tags{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.home__tag{
+  background-color: hsla(0, 0%, 100%, 0.2);
+  backdrop-filter: blur(8px);
+  color: var(--white-color);
+  font-size: var(--small-font-size);
+  padding: 0.5rem 1rem;
+  border-radius: 4rem;
+  cursor: pointer;
+  transition: background-color 0.4s, color, color 0.4s;
+}
+
+.home__tag:hover{
+  background-color: hsla(0, 0%, 100%, 0.3);
+}
+
+/* Active tag */
+.active-tag{
+  background-color: var(--white-color);
+  color: var(--title-color);
+}
+
+.active-tag:hover{
+  background-color: var(--white-color);
+}
+
+/*=============== TOUR SECTION ===============*/
+
+.tour__container{
+  row-gap: 3rem;
+}
+
+.tour__swiper{
+  width: 100%;
+  padding-inline:1rem ;
+}
+
+.tour__card{
+  width: 240px;
+}
+
+.tour__img{
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tour__info{
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.nav__logo {
-  color: var(--white-color);
+.tour__name{
   font-size: var(--h3-font-size);
-  font-weight: var(--font-medium);
-  transition: color 0.4s;
 }
 
-.nav__toggle {
-  color: var(--white-color);
-  font-size: 1.5rem;
-  cursor: pointer;
-  transition: color 0.4s;
-}
-
-/* Navigation for mobile devices <> */
-@media (width <= 1150px) {
-  .nav__menu {
-    position: fixed;
-    top: 0;
-    right: -100%;
-    background-color: var(--body-color);
-    box-shadow: -2px 0 16px hsla(0, 0%, 0%, 0.1);
-    width: 80%;
-    height: 100%;
-    padding: 7rem 1.5rem 1.5rem;
-    z-index: var(--z-fixed);
-    transition: right 0.4s;
-  }
-}
-
-.nav__menu-logo {
-  position: absolute;
-  top: 1.25rem;
-  left: 1.5rem;
+.tour__link{
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.5rem;
   color: var(--title-color);
-  font-size: var(--h3-font-size);
-  font-weight: var(--font-medium);
-}
-
-.nav__list {
-  display: flex;
-  flex-direction: column;
-  row-gap: 1.5rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid hsla(75, 4%, 72%, 0.4);
-  margin-bottom: 2rem;
-}
-
-.nav__link {
-  color: var(--text-color);
-  font-size: var(--h1-font-size);
-  font-weight: var(--font-medium);
-  transition: color 0.4s;
-}
-
-.nav__link:hover {
-  color: var(--first-color);
-}
-
-.nav__button {
-  width: 100%;
-  justify-content: center;
-}
-
-.nav__social {
-  position: absolute;
-  left: 1.5rem;
-  bottom: 1.5rem;
-}
-
-.nav__social-title {
-  display: block;
   font-size: var(--smaller-font-size);
   text-transform: uppercase;
-  margin-bottom: 1rem;
 }
 
-.nav__social-links {
-  display: flex;
-  column-gap: 0.5rem;
+.tour__link i{
+  font-size: 1rem;
+  transition: transform 0.4s;
 }
 
-.nav__social-link {
-  width: 40px;
-  height: 40px;
-  background-color: var(--container-color);
-  color: var(--title-color);
-  font-size: 1.5rem;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  transition: background-color 0.4s, color 0.4s;
+.tour__link:hover i{
+  transform: translateX(0.25rem);
 }
-
-.nav__social-link:hover {
-  background-color: var(--first-color);
-  color: var(--white-color);
-}
-
-.nav__close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  color: var(--title-color);
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-
-/* Show menu */
-.show-menu {
-  right: 0;
-}
-
-/* Change header styles */
-.scroll-header {
-  background-color: var(--body-color);
-  box-shadow: 0 2px 16px hsla(0, 0%, 0%, 0.1);
-}
-
-.scroll-header :is(.nav__logo, .nav__toggle) {
-  color: var(--title-color);
-}
-
-/* Active link */
-.active-link {
-  color: var(--first-color);
-}
-
-/*=============== HOME SECTION ===============*/
-
-
-/* Active tag */
-
-
-/*=============== TOUR SECTION ===============*/
 
 
 /*=============== EXPLORE SECTION ===============*/
 
+.explore__container{
+  row-gap: 2.5rem;
+}
 
+.explore__cards{
+  grid-template-columns: repeat(2,1fr);
+}
+
+.explore__card{
+  position: relative;
+  height: 210px;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.explore__card:is(:nth-child(1), :nth-child(4)){
+  grid-column: span 2;
+}
+
+.explore__card:is(:nth-child(2), :nth-child(3)) .explore__info{
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 1rem;
+}
+
+.explore__img,
+.explore__shadow{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.explore__img{
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.explore__shadow{
+  background: linear-gradient(180deg, hsla(0,0%,0%,0) 40%,
+                                        hsla(0,0%,0%,0.6) 100%
+  );
+}
+
+.explore__info{
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.explore__name{
+  color: var(--white-color);
+  font-size: var(--h3-font-size);
+}
+
+.explore__button{
+  background-color: var(--white-color);
+  color: var(--title-color);
+  font-size: var(--smaller-font-size);
+  padding: 0.5rem 1rem;
+  border-radius: 4rem;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+.explore__button:hover{
+  background-color: var(--first-color-light);
+  color: var(--white-color);
+}
+
+.explore__card:hover .explore__img{
+transform: scale(1.1);
+}
 /*=============== DESTINATION SECTION ===============*/
+.destination__container{
+  row-gap: 3rem;
+}
+
+.destination__data{
+text-align: center;
+}
+
+.destination__cards{
+  grid-template-columns: repeat(2,1fr);
+}
+
+.destination__card{
+  background-color: var(--container-color);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.destination__card:hover{
+  transform: translateY(-0.5rem);
+  box-shadow: 0 16px 32px hsla(75, 40%, 10%, 0.12);
+}
+
+.destination__img{
+width: 100%;
+aspect-ratio: 1/1;
+object-fit: cover;
+}
+
+.destination__content{
+  padding: 1rem;
+}
+
+.destination__name{
+  font-size: var(--h3-font-size);
+  margin-bottom: 0.5rem;
+}
+
+.destination__location,
+.destination__rating{
+  display: flex;
+  align-items: center;
+  font-size: var(--smaller-font-size);
+}
+
+
+.destination__location{
+  column-gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.destination__location i{
+  color: var(--first-color);
+}
+
+.destination__rating{
+  column-gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.destination__stars{
+  display: flex;
+  color: var(--star-color);
+}
+
+.destination__price{
+  color: var(--title-color);
+  font-size: var(--h2-font-size);
+  font-weight: var(--font-medium);
+}
+
+.destination__price span{
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-regular);
+}
+
+.destination__button{
+  justify-content: center;
+}
+
+
+
 
 
 /*=============== STEPS SECTION ===============*/
 
-
 /* Active step */
-
 
 /* When hovering another step, the active one is hidden */
 
-
 /*=============== EXPERIENCE SECTION ===============*/
-
 
 /*=============== FOOTER ===============*/
 
-
 /*=============== SCROLL BAR ===============*/
-
 
 /*=============== SCROLL UP ===============*/
 
-
 /* Show Scroll Up */
-
 
 /*=============== BREAKPOINTS ===============*/
 /* For small devices <> */
 
-
 /* For medium devices <> */
 
-
 /* For large devices <> */
+/* Ajustes de layout para telas grandes (>= 1150px) */
 @media (width >= 1150px) {
+  /* Centraliza o container usando margem automática */
   .container {
-    margin-inline: auto;
+    margin-inline: auto; /* Margens laterais automáticas (centraliza) */
   }
 
+  /* Aumenta o espaçamento vertical das seções */
   .section {
-    padding-block: 7rem 3rem;
+    padding-block: 7rem 3rem; /* Mais respiro topo/base */
   }
+  /* Subtítulo maior e com mais espaço */
   .section__subtitle {
-    font-size: var(--h3-font-size);
-    margin-bottom: 1rem;
+    font-size: var(--h3-font-size); /* Tamanho maior */
+    margin-bottom: 1rem; /* Espaço abaixo */
   }
 
+  /* Afasta o botão "scroll up" da borda direita */
   .scrollup {
-    right: 3rem;
+    right: 3rem; /* Distância da direita */
   }
 
+  /* Header mais alto no desktop */
   .nav {
-    height: calc(var(--header-height) + 1.5rem);
+    height: calc(var(--header-height) + 1.5rem); /* Altura ampliada */
   }
-  .nav__toggle, 
-  .nav__close, 
-  .nav__menu-logo, 
+  /* Esconde elementos exclusivos do mobile no desktop */
+  .nav__toggle,
+  .nav__close,
+  .nav__menu-logo,
   .nav__social {
-    display: none;
+    display: none; /* Remove da tela */
   }
+  /* O menu deixa de ter largura fixa de painel */
   .nav__menu {
-    width: initial;
+    width: initial; /* Largura automática */
   }
+  /* Lista de links passa a ser horizontal e centralizada */
   .nav__list {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    flex-direction: row;
-    column-gap: 2rem;
-    padding: 0;
-    border: none;
-    margin: 0;
+    position: absolute; /* Posicionada em relação ao .nav */
+    top: 50%; /* Centro vertical */
+    left: 50%; /* Centro horizontal */
+    transform: translate(
+      -50%,
+      -50%
+    ); /* Corrige o ponto de ancoragem para o centro real */
+    flex-direction: row; /* Itens em linha */
+    column-gap: 2rem; /* Espaço entre links */
+    padding: 0; /* Remove padding do mobile */
+    border: none; /* Remove a borda divisória */
+    margin: 0; /* Remove margem */
   }
+  /* Links brancos sobre o header escuro */
   .nav__link {
-    color: var(--white-color);
-    font-size: var(--normal-font-size);
+    color: var(--white-color); /* Texto branco */
+    font-size: var(--normal-font-size); /* Tamanho padrão */
   }
+  /* Hover do link no desktop */
   .nav__link:hover {
-    color: var(--text-color-light);
+    color: var(--text-color-light); /* Cor mais clara */
   }
+  /* Botão do menu com estilo invertido (fundo branco) */
   .nav__button {
-    width: initial;
-    background-color: var(--white-color);
-    color: var(--title-color);
+    width: initial; /* Largura automática */
+    background-color: var(--white-color); /* Fundo branco */
+    color: var(--title-color); /* Texto escuro */
   }
+  /* Hover do botão do menu */
   .nav__button:hover {
-    background-color: var(--container-color);
+    background-color: var(--container-color); /* Fundo suave */
   }
 
+  /* Link ativo branco sobre o header escuro */
   .active-link {
-    color: var(--white-color);
+    color: var(--white-color); /* Texto branco */
   }
 
+  /* Após rolar (header claro), links voltam à cor de texto normal */
   .scroll-header .nav__link {
-    color: var(--text-color);
+    color: var(--text-color); /* Cor do texto */
   }
+  /* Hover dos links no estado rolado */
   .scroll-header .nav__link:hover {
-    color: var(--first-color);
+    color: var(--first-color); /* Cor principal */
   }
+  /* Link ativo no estado rolado */
   .scroll-header .active-link {
-    color: var(--first-color);
+    color: var(--first-color); /* Cor principal */
   }
+  /* Botão do menu no estado rolado */
   .scroll-header .nav__button {
-    background-color: var(--first-color);
-    color: var(--white-color);
+    background-color: var(--first-color); /* Fundo principal */
+    color: var(--white-color); /* Texto branco */
   }
+  /* Hover do botão no estado rolado */
   .scroll-header .nav__button:hover {
-    background-color: var(--first-color-alt);
+    background-color: var(--first-color-alt); /* Fundo alternativo */
   }
 }
